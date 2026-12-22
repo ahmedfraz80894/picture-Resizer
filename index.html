@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1020">
+<title>PixelPro Studio – Resize, Clean &amp; Share Pictures</title>
+<meta name="description" content="Resize pictures and PDFs to passport and custom sizes, change backgrounds, clean photos, convert formats and share. Developer: Ahmed Fraz.">
+<style>
+:root{--bg:#0b1020;--card:rgba(255,255,255,.06);--bd:rgba(255,255,255,.13);--tx:#e9edff;--mu:#9aa5d1;--a:#7c5cff;--b:#00d4ff;--ok:#22d3a0}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;font-family:Inter,system-ui,"Segoe UI",Roboto,sans-serif;color:var(--tx);background:radial-gradient(1100px 560px at 8% -8%,#2d2078 0,transparent 60%),radial-gradient(900px 500px at 100% 0,#07506f 0,transparent 55%),var(--bg);background-attachment:fixed}
+h1,h2,h3{margin:0}h3{font-size:14px;letter-spacing:.4px;margin-bottom:12px;display:flex;gap:8px;align-items:center}
+h3 i{font-style:normal;background:linear-gradient(135deg,var(--a),var(--b));width:24px;height:24px;border-radius:8px;display:grid;place-items:center;font-size:12px;color:#fff}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:16px;backdrop-filter:blur(14px);margin-bottom:14px}
+label{display:block;font-size:12px;color:var(--mu);margin:10px 0 4px}
+input,select,button{font:inherit;color:var(--tx)}
+input[type=text],input[type=password],input[type=number],select{width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--bd);background:rgba(8,12,30,.6);outline:none}
+input:focus,select:focus{border-color:var(--b);box-shadow:0 0 0 3px rgba(0,212,255,.15)}
+option,optgroup{background:#12183a;color:#fff}
+input[type=range]{width:100%;accent-color:var(--b)}input[type=color]{width:48px;height:38px;border:none;background:none;padding:0}
+.row{display:flex;gap:10px;align-items:flex-end}.row>*{flex:1;min-width:0}
+.btn{border:0;border-radius:12px;padding:11px 16px;font-weight:600;cursor:pointer;background:linear-gradient(135deg,var(--a),var(--b));color:#fff;box-shadow:0 8px 24px rgba(124,92,255,.35);transition:.15s}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.08)}.btn.g{background:rgba(255,255,255,.09);box-shadow:none;border:1px solid var(--bd)}.btn.wa{background:#25d366;box-shadow:none}.btn.sm{padding:7px 11px;font-size:13px;border-radius:10px}
+.center{min-height:100vh;display:grid;place-items:center;padding:20px}
+.login{width:min(400px,100%);text-align:center;padding:30px}
+.logo{width:68px;height:68px;margin:0 auto 12px;border-radius:20px;background:linear-gradient(135deg,var(--a),var(--b));display:grid;place-items:center;font-size:32px;box-shadow:0 14px 40px rgba(0,212,255,.3)}
+.mu{color:var(--mu);font-size:13px}.err{color:#ff7b8a;min-height:20px;font-size:13px;margin:8px 0}
+.dev{text-align:center;color:var(--mu);font-size:13px;padding:18px}.dev b{color:var(--tx)}
+header{display:flex;align-items:center;gap:12px;padding:14px 22px;border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:5;background:rgba(11,16,32,.75);backdrop-filter:blur(14px)}
+header .logo{width:40px;height:40px;font-size:20px;margin:0;border-radius:12px}header h1{font-size:18px}header .sp{flex:1}
+.chip{padding:6px 12px;border-radius:99px;background:var(--card);border:1px solid var(--bd);font-size:13px}
+.grid{display:grid;grid-template-columns:390px 1fr;gap:18px;padding:18px 22px;max-width:1400px;margin:auto}
+.drop{border:2px dashed var(--bd);border-radius:16px;padding:22px;text-align:center;cursor:pointer;transition:.2s}.drop:hover,.drop.on{border-color:var(--b);background:rgba(0,212,255,.07)}
+.strip{display:flex;gap:8px;overflow-x:auto;padding:10px 0 2px}.th{position:relative;flex:0 0 72px;height:72px;border-radius:12px;overflow:hidden;border:2px solid transparent;cursor:pointer;background:#000}.th.s{border-color:var(--b)}.th img{width:100%;height:100%;object-fit:cover}.th b{position:absolute;top:2px;right:2px;background:rgba(0,0,0,.7);border-radius:50%;width:18px;height:18px;font-size:12px;text-align:center;line-height:18px}
+.stage{background:conic-gradient(#2a2f52 25%,#1d2140 0 50%,#2a2f52 0 75%,#1d2140 0) 0 0/20px 20px;border-radius:14px;display:grid;place-items:center;padding:14px;min-height:260px;overflow:auto}
+.stage canvas{max-width:100%;max-height:60vh;box-shadow:0 10px 40px rgba(0,0,0,.5);border-radius:4px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.res{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-top:12px}.rc{background:rgba(8,12,30,.5);border:1px solid var(--bd);border-radius:14px;padding:10px;font-size:12px}.rc img{width:100%;height:120px;object-fit:contain;background:#000;border-radius:8px}.rc .n{margin:6px 0;word-break:break-all}.rc .row{gap:6px}
+.chk{display:flex;gap:8px;align-items:center;font-size:13px;margin-top:10px;color:var(--tx)}.chk input{width:auto}
+.modal{position:fixed;inset:0;background:rgba(3,5,15,.7);display:grid;place-items:center;padding:16px;z-index:20}.modal .card{width:min(520px,100%);max-height:90vh;overflow:auto;background:#12183a}
+table{width:100%;border-collapse:collapse;font-size:14px}td{padding:6px 4px;border-bottom:1px solid var(--bd)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#12183a;border:1px solid var(--bd);padding:11px 18px;border-radius:12px;z-index:30;max-width:90vw;font-size:14px}
+@media(max-width:940px){.grid{grid-template-columns:1fr;padding:12px}header{padding:10px 14px}}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+</head><body>
+
+<div id="login" class="center"><div class="card login">
+ <div class="logo">🖼️</div><h1>PixelPro Studio</h1><p class="mu">Resize · Clean · Change background · Share</p>
+ <label style="text-align:left">Username</label><input id="lu" type="text" autocomplete="username" autocapitalize="none">
+ <label style="text-align:left">Password</label><input id="lp" type="password" autocomplete="current-password">
+ <div class="err" id="le"></div><button class="btn" style="width:100%" id="lb">Sign in</button>
+ <div class="dev" style="padding:18px 0 0">Developer: <b>Ahmed Fraz</b></div>
+</div></div>
+
+<div id="app" hidden>
+<header><div class="logo">🖼️</div><h1>PixelPro Studio</h1><span class="sp"></span><span class="chip" id="who"></span><button class="btn g sm" id="admb" hidden>Admin</button><button class="btn g sm" id="out">Logout</button></header>
+<div class="grid"><div>
+ <div class="card"><h3><i>1</i>Upload pictures or PDF</h3>
+  <div class="drop" id="drop">📂 Tap or drop files here<div class="mu">PNG, JPG, WEBP, BMP, GIF, PDF · many files allowed</div></div>
+  <input id="file" type="file" accept="image/*,.pdf,application/pdf" multiple hidden></div>
+ <div class="card"><h3><i>2</i>Size</h3>
+  <label>Preset</label><select id="ps"></select>
+  <div class="row"><div><label>Width</label><input id="w" type="number" min="1" step="any" class="ri"></div><div><label>Height</label><input id="h" type="number" min="1" step="any" class="ri"></div><div><label>Unit</label><select id="u" class="ri"><option>mm</option><option>cm</option><option>in</option><option>px</option></select></div></div>
+  <div class="row"><div><label>DPI (for mm/cm/in)</label><input id="dpi" type="number" value="300" min="50" max="1200" class="ri"></div><div><label>Fit</label><select id="fit" class="ri"><option value="cover">Fill &amp; crop</option><option value="contain">Fit inside</option><option value="stretch">Stretch</option></select></div></div>
+  <div class="mu" style="margin-top:8px">Photo rules differ by country/office – always check the official requirements.</div></div>
+ <div class="card"><h3><i>3</i>Background</h3>
+  <div class="row"><div><label>Mode</label><select id="bgm" class="ri"><option value="keep">Keep as is</option><option value="replace">Replace background</option><option value="transp">Make transparent (PNG/WEBP)</option></select></div><div style="flex:0 0 60px"><label>Colour</label><input id="bgc" type="color" value="#ffffff" class="ri"></div></div>
+  <label>Sensitivity: <span id="tv">45</span></label><input id="tol" type="range" min="10" max="150" value="45" class="ri">
+  <label class="chk"><input id="pick" type="checkbox"> Pick old background colour by tapping the photo</label>
+  <div class="mu" style="margin-top:6px">Works best on plain backgrounds (wall, studio sheet).</div></div>
+ <div class="card"><h3><i>4</i>Clean &amp; enhance</h3>
+  <label class="chk" style="margin-top:0"><input id="auto" type="checkbox" class="ri"> Auto clean (balance light &amp; colour)</label>
+  <label>Brightness</label><input id="brt" type="range" min="-60" max="60" value="0" class="ri">
+  <label>Contrast</label><input id="con" type="range" min="-60" max="60" value="0" class="ri">
+  <label>Sharpen</label><input id="shp" type="range" min="0" max="100" value="0" class="ri">
+  <label>Smooth / reduce noise</label><input id="smo" type="range" min="0" max="100" value="0" class="ri"></div>
+ <div class="card"><h3><i>5</i>Output</h3>
+  <div class="row"><div><label>Format</label><select id="fmt"><option value="jpg">JPG</option><option value="png">PNG</option><option value="webp">WEBP</option><option value="bmp">BMP</option><option value="tiff">TIFF</option><option value="pdf">PDF</option></select></div><div><label>File name prefix</label><input id="pre" type="text" value="PixelPro_"></div></div>
+  <label>Quality: <span id="qv">92</span>%</label><input id="q" type="range" min="40" max="100" value="92">
+  <label class="chk"><input id="merge" type="checkbox"> PDF: put all pictures in one PDF</label></div>
+</div><div>
+ <div class="card"><h3><i>👁</i>Live preview</h3><div class="stage"><canvas id="cv"></canvas></div><div class="mu" id="info" style="margin-top:8px"></div><div class="strip" id="strip"></div>
+  <div class="bar"><button class="btn" id="go">✨ Resize all</button></div></div>
+ <div class="card" id="rbox" hidden><h3><i>⬇</i>Results</h3>
+  <div class="bar" style="margin:0"><button class="btn" id="zip">Download all (ZIP)</button><button class="btn wa" id="waAll">WhatsApp</button><button class="btn g" id="shAll">Share…</button><button class="btn g" id="mail">Email</button></div><div class="res" id="res"></div></div>
+</div></div>
+<div class="dev">Developer: <b>Ahmed Fraz</b> · PixelPro Studio</div>
+</div>
+<div id="am" class="modal" hidden></div><div id="toast" hidden></div>
+
+<script>
+const $=i=>document.getElementById(i),H={ahmedfraz:'139579300e29f24c79ac155b47f3d9dc0fd284275b07e1ed7b4a2518787da635',admin:'341021c37f24e9bea4b79d5e0886b7c21d121765a3507e6edcaeb409b80f8a7e'};
+const jget=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}},jset=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const cv=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c},esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m])),tick=()=>new Promise(r=>setTimeout(r,0));
+let tm,tt;function toast(m){const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,3500)}
+async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+/* ---------- login ---------- */
+async function login(){try{const u=$('lu').value.trim().toLowerCase(),h=await sha(u+':'+$('lp').value);if((H[u]&&H[u]===h)||jget('px_users',{})[u]===h){sessionStorage.setItem('px_s',JSON.stringify({u}));enter(u)}else $('le').textContent='Wrong username or password.'}catch(e){$('le').textContent='Please open this page over https (GitHub Pages) or localhost.'}}
+function enter(u){$('login').hidden=true;$('app').hidden=false;$('who').textContent='👤 '+u;$('admb').hidden=u!=='admin'}
+$('lb').onclick=login;$('lp').onkeydown=e=>e.key==='Enter'&&login();
+$('out').onclick=()=>{sessionStorage.removeItem('px_s');location.reload()};
+try{const s=JSON.parse(sessionStorage.getItem('px_s'));s&&enter(s.u)}catch(e){}
+/* ---------- admin ---------- */
+function admin(){const ex=jget('px_users',{}),m=$('am');m.hidden=false;m.innerHTML='<div class="card"><h3>🛡 Admin panel</h3><div class="mu">Pictures processed on this device: <b>'+(jget('px_n',0))+'</b></div><label>Users</label><table>'+Object.keys(H).map(u=>'<tr><td>'+u+'</td><td class="mu">built-in</td><td></td></tr>').join('')+Object.keys(ex).map(u=>'<tr><td>'+esc(u)+'</td><td class="mu">added</td><td><button class="btn g sm" data-d="'+esc(u)+'">Remove</button></td></tr>').join('')+'</table><label>Add user</label><div class="row"><input id="nu" type="text" placeholder="username"><input id="np" type="password" placeholder="password"></div><div class="bar"><button class="btn" id="au">Add user</button><button class="btn g" id="ac">Close</button></div><p class="mu">Note: this login runs inside the browser, so it is a simple access screen, not strong security.</p></div>';
+ $('ac').onclick=()=>m.hidden=true;$('au').onclick=async()=>{const u=$('nu').value.trim().toLowerCase(),p=$('np').value;if(!/^\w{3,}$/.test(u)||p.length<4)return toast('Username 3+ letters/numbers, password 4+ characters');if(H[u])return toast('That name is reserved');ex[u]=await sha(u+':'+p);jset('px_users',ex);admin()};
+ m.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{delete ex[b.dataset.d];jset('px_users',ex);admin()})}
+$('admb').onclick=admin;
+/* ---------- presets ---------- */
+const PS=[['Passport & ID photos',[['Passport – Pakistan / UK / EU 35×45 mm',35,45,'mm'],['Passport / Visa – USA 2×2 in',2,2,'in'],['Passport – India 51×51 mm',51,51,'mm'],['Passport – China 33×48 mm',33,48,'mm'],['Passport – Canada 50×70 mm',50,70,'mm'],['Visa – UAE 43×55 mm',43,55,'mm'],['Visa – Saudi Arabia 40×60 mm',40,60,'mm'],['Stamp size 20×25 mm',20,25,'mm']]],['Social media',[['WhatsApp profile 500×500 px',500,500,'px'],['Instagram post 1080×1080 px',1080,1080,'px'],['Instagram story 1080×1920 px',1080,1920,'px'],['Facebook cover 820×312 px',820,312,'px'],['YouTube thumbnail 1280×720 px',1280,720,'px']]],['Print & paper',[['Photo 4×6 in',4,6,'in'],['Photo 5×7 in',5,7,'in'],['A4 210×297 mm',210,297,'mm'],['A5 148×210 mm',148,210,'mm'],['US Letter 8.5×11 in',8.5,11,'in']]]];
+$('ps').innerHTML='<option value="c">Custom size</option>'+PS.map((g,gi)=>'<optgroup label="'+g[0]+'">'+g[1].map((p,i)=>'<option value="'+gi+'.'+i+'">'+p[0]+'</option>').join('')+'</optgroup>').join('');
+function setPs(v){if(v==='c')return;const[g,i]=v.split('.'),p=PS[g][1][i];$('w').value=p[1];$('h').value=p[2];$('u').value=p[3]}
+$('ps').onchange=()=>{setPs($('ps').value);prev()};['w','h','u'].forEach(i=>$(i).addEventListener('input',()=>$('ps').value='c'));
+$('ps').value='0.0';setPs('0.0');
+function px(){const d=+$('dpi').value||300,k={px:1,mm:d/25.4,cm:d/2.54,in:d}[$('u').value];return[Math.max(1,Math.round($('w').value*k)),Math.max(1,Math.round($('h').value*k))]}
+/* ---------- files ---------- */
+let items=[],sel=-1,results=[],pre=null,manual=null;
+pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+const base=n=>n.replace(/\.[^.]+$/,'');
+function thumb(c,s){const r=s/Math.max(c.width,c.height),t=cv(Math.max(1,c.width*r|0),Math.max(1,c.height*r|0));t.getContext('2d').drawImage(c,0,0,t.width,t.height);return t.toDataURL('image/jpeg',.7)}
+async function addFiles(fs){toast('Loading…');for(const f of fs){try{if(/pdf/i.test(f.type)||/\.pdf$/i.test(f.name)){const pdf=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;for(let i=1;i<=pdf.numPages;i++){const pg=await pdf.getPage(i),vp=pg.getViewport({scale:2}),c=cv(vp.width|0,vp.height|0);await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;items.push({name:base(f.name)+(pdf.numPages>1?'_p'+i:''),c,t:thumb(c,90)})}}else{const b=await createImageBitmap(f),c=cv(b.width,b.height);c.getContext('2d').drawImage(b,0,0);items.push({name:base(f.name),c,t:thumb(c,90)})}}catch(e){toast('Could not open '+f.name+' (HEIC is not supported)')}}if(sel<0&&items.length)sel=0;strip();prev();if(items.length)toast(items.length+' picture(s) ready')}
+function strip(){$('strip').innerHTML=items.map((it,i)=>'<div class="th'+(i==sel?' s':'')+'" data-i="'+i+'"><img src="'+it.t+'" alt=""><b data-x="'+i+'">×</b></div>').join('');$('strip').querySelectorAll('.th').forEach(d=>d.onclick=e=>{const x=e.target.dataset.x;if(x!==undefined){items.splice(+x,1);sel=Math.min(sel,items.length-1)}else sel=+d.dataset.i;strip();prev()})}
+$('drop').onclick=()=>$('file').click();$('file').onchange=e=>{addFiles([...e.target.files]);e.target.value=''};
+['dragover','dragenter'].forEach(n=>$('drop').addEventListener(n,e=>{e.preventDefault();$('drop').classList.add('on')}));['dragleave','drop'].forEach(n=>$('drop').addEventListener(n,e=>{e.preventDefault();$('drop').classList.remove('on')}));$('drop').addEventListener('drop',e=>addFiles([...e.dataTransfer.files]));
+/* ---------- image processing ---------- */
+function blur(p,w,h){const t=new Uint8ClampedArray(p.length),o=new Uint8ClampedArray(p.length);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=(y*w+x)*4,l=x?i-4:i,r=x<w-1?i+4:i;for(let k=0;k<3;k++)t[i+k]=(p[l+k]+p[i+k]+p[r+k])/3}for(let y=0;y<h;y++){const u=y?-w*4:0,d=y<h-1?w*4:0;for(let x=0;x<w;x++){const i=(y*w+x)*4;for(let k=0;k<3;k++)o[i+k]=(t[i+u+k]+t[i+k]+t[i+d+k])/3}}return o}
+function clean(c){const A=$('auto').checked,b=+$('brt').value,ct=+$('con').value,sm=+$('smo').value/100,sp=+$('shp').value/100;if(!A&&!b&&!ct&&!sm&&!sp)return;const x=c.getContext('2d'),w=c.width,h=c.height,d=x.getImageData(0,0,w,h),p=d.data;let lo=0,hi=255;
+ if(A){const hs=new Uint32Array(256);let n=0,a=0;for(let i=0;i<p.length;i+=4)if(p[i+3]){hs[(p[i]*.3+p[i+1]*.59+p[i+2]*.11)|0]++;n++}for(lo=0;lo<255&&(a+=hs[lo])<n*.01;lo++);a=0;for(hi=255;hi>0&&(a+=hs[hi])<n*.01;hi--);if(hi-lo<40){lo=0;hi=255}}
+ const f=(259*(ct+255))/(255*(259-ct)),L=new Uint8ClampedArray(256);for(let v=0;v<256;v++)L[v]=f*((v-lo)*255/(hi-lo)-128)+128+b;
+ const bl=(sm||sp)?blur(p,w,h):null;for(let i=0;i<p.length;i+=4)for(let k=0;k<3;k++){let v=p[i+k];if(bl){const q=bl[i+k];if(sm)v+=(q-v)*sm;if(sp)v+=(p[i+k]-q)*sp*2}p[i+k]=L[v<0?0:v>255?255:v|0]}x.putImageData(d,0,0)}
+function key(c,k,t){const w=c.width,h=c.height,x=c.getContext('2d'),d=x.getImageData(0,0,w,h),p=d.data,m=new Uint8Array(w*h),q=new Int32Array(w*h);let qh=0,qt=0;
+ const push=j=>{if(m[j])return;const i=j*4,a=p[i]-k[0],b=p[i+1]-k[1],e=p[i+2]-k[2];if(p[i+3]<8||a*a+b*b+e*e<t*t){m[j]=1;q[qt++]=j}};
+ for(let i=0;i<w;i++){push(i);push((h-1)*w+i)}for(let j=0;j<h;j++){push(j*w);push(j*w+w-1)}
+ while(qh<qt){const j=q[qh++],xx=j%w;if(xx>0)push(j-1);if(xx<w-1)push(j+1);if(j>=w)push(j-w);if(j<w*(h-1))push(j+w)}
+ for(let j=0;j<w*h;j++)if(m[j])p[j*4+3]=0;for(let j=0;j<w*h;j++)if(!m[j]){const xx=j%w;if((xx>0&&m[j-1])||(xx<w-1&&m[j+1])||(j>=w&&m[j-w])||(j<w*(h-1)&&m[j+w]))p[j*4+3]*=.55}x.putImageData(d,0,0)}
+function keyColor(it){if(manual)return manual;if(it.k)return it.k;const s=cv(64,64),x=s.getContext('2d');x.drawImage(it.c,0,0,64,64);let r=0,g=0,b=0,n=0;for(const[a,y]of[[0,0],[58,0],[0,58],[58,58]]){const d=x.getImageData(a,y,6,6).data;for(let i=0;i<d.length;i+=4){r+=d[i];g+=d[i+1];b+=d[i+2];n++}}return it.k=[r/n,g/n,b/n]}
+function render(it,s,keep){const[W0,H0]=px(),W=Math.max(1,Math.round(W0*s)),H=Math.max(1,Math.round(H0*s)),o=cv(W,H),x=o.getContext('2d'),sw=it.c.width,sh=it.c.height,fit=$('fit').value;let dw=W,dh=H;
+ if(fit!=='stretch'){const r=fit==='cover'?Math.max(W/sw,H/sh):Math.min(W/sw,H/sh);dw=sw*r;dh=sh*r}
+ x.imageSmoothingQuality='high';x.drawImage(it.c,(W-dw)/2,(H-dh)*(dh>H?.3:.5),dw,dh);clean(o);if(keep)pre=cv(W,H),pre.getContext('2d').drawImage(o,0,0);
+ const m=$('bgm').value;if(m!=='keep')key(o,keyColor(it),+$('tol').value);
+ const f=cv(W,H),fx=f.getContext('2d');if(m!=='transp'){fx.fillStyle=$('bgc').value;fx.fillRect(0,0,W,H)}fx.drawImage(o,0,0);return f}
+function prev(){clearTimeout(tm);tm=setTimeout(()=>{const c=$('cv'),x=c.getContext('2d');if(sel<0||!items[sel]){c.width=300;c.height=200;x.clearRect(0,0,300,200);x.fillStyle='#9aa5d1';x.font='16px sans-serif';x.textAlign='center';x.fillText('Add a picture to preview',150,105);$('info').textContent='';return}
+ const[W,H]=px(),s=Math.min(1,Math.sqrt(3e6/(W*H))),r=render(items[sel],s,true);c.width=r.width;c.height=r.height;x.drawImage(r,0,0);$('info').textContent='Output: '+W+' × '+H+' px  ('+$('w').value+' × '+$('h').value+' '+$('u').value+' @ '+$('dpi').value+' dpi)'},120)}
+document.querySelectorAll('.ri').forEach(e=>e.addEventListener('input',()=>{$('tv').textContent=$('tol').value;prev()}));$('q').oninput=()=>$('qv').textContent=$('q').value;
+$('cv').onclick=e=>{if(!$('pick').checked||!pre)return;const r=$('cv').getBoundingClientRect(),d=pre.getContext('2d').getImageData(Math.min(pre.width-1,(e.clientX-r.left)*pre.width/r.width|0),Math.min(pre.height-1,(e.clientY-r.top)*pre.height/r.height|0),1,1).data;manual=[d[0],d[1],d[2]];if($('bgm').value==='keep')$('bgm').value='replace';toast('Background colour picked');prev()};
+$('pick').onchange=()=>{$('cv').style.cursor=$('pick').checked?'crosshair':'';if(!$('pick').checked){manual=null;prev()}};
+/* ---------- encoders ---------- */
+const MT={png:'image/png',jpg:'image/jpeg',webp:'image/webp'};
+function flat(c){const o=cv(c.width,c.height),x=o.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(c,0,0);return o}
+function bmp(c){const w=c.width,h=c.height,rs=(w*3+3)&~3,n=54+rs*h,b=new ArrayBuffer(n),v=new DataView(b),u=new Uint8Array(b),d=c.getContext('2d').getImageData(0,0,w,h).data;v.setUint16(0,0x424d);v.setUint32(2,n,true);v.setUint32(10,54,true);v.setUint32(14,40,true);v.setInt32(18,w,true);v.setInt32(22,h,true);v.setUint16(26,1,true);v.setUint16(28,24,true);v.setUint32(34,rs*h,true);v.setUint32(38,2835,true);v.setUint32(42,2835,true);for(let y=0;y<h;y++){let o=54+(h-1-y)*rs;for(let x=0;x<w;x++){const i=(y*w+x)*4;u[o++]=d[i+2];u[o++]=d[i+1];u[o++]=d[i]}}return new Blob([b],{type:'image/bmp'})}
+function tiff(c){const w=c.width,h=c.height,d=c.getContext('2d').getImageData(0,0,w,h).data,n=128+w*h*3,b=new ArrayBuffer(n),v=new DataView(b),u=new Uint8Array(b);v.setUint16(0,0x4949);v.setUint16(2,42,true);v.setUint32(4,8,true);v.setUint16(8,9,true);
+ const e=(i,t,tp,ct,val)=>{const o=10+i*12;v.setUint16(o,t,true);v.setUint16(o+2,tp,true);v.setUint32(o+4,ct,true);tp==3&&ct==1?v.setUint16(o+8,val,true):v.setUint32(o+8,val,true)};
+ e(0,256,4,1,w);e(1,257,4,1,h);e(2,258,3,3,122);e(3,259,3,1,1);e(4,262,3,1,2);e(5,273,4,1,128);e(6,277,3,1,3);e(7,278,4,1,h);e(8,279,4,1,w*h*3);v.setUint16(122,8,true);v.setUint16(124,8,true);v.setUint16(126,8,true);
+ let o=128;for(let i=0;i<d.length;i+=4){u[o++]=d[i];u[o++]=d[i+1];u[o++]=d[i+2]}return new Blob([b],{type:'image/tiff'})}
+function pdf(cs,q){const{jsPDF}=window.jspdf,dpi=+$('dpi').value||300;let d;cs.forEach((c,i)=>{const w=c.width/dpi*25.4,h=c.height/dpi*25.4,o=w>h?'l':'p';if(!i)d=new jsPDF({unit:'mm',format:[w,h],orientation:o});else d.addPage([w,h],o);d.addImage(flat(c).toDataURL('image/jpeg',q),'JPEG',0,0,w,h)});return d.output('blob')}
+async function enc(c,f,q){if(MT[f]){const b=await new Promise(r=>(f==='jpg'?flat(c):c).toBlob(r,MT[f],q));if(b.type!==MT[f])toast('Your browser cannot make '+f.toUpperCase()+' – saved as '+b.type.split('/')[1]);return b}return f==='bmp'?bmp(flat(c)):tiff(flat(c))}
+/* ---------- run, download, share ---------- */
+$('go').onclick=async()=>{if(!items.length)return toast('Please add pictures first');const f=$('fmt').value,q=+$('q').value/100,mg=f==='pdf'&&$('merge').checked,cs=[],used={};results.forEach(r=>URL.revokeObjectURL(r.url));results=[];$('go').disabled=true;
+ try{for(let i=0;i<items.length;i++){$('go').textContent='Working '+(i+1)+'/'+items.length+'…';await tick();const c=render(items[i],1),th=thumb(c,260);if(mg){cs.push(c);continue}let n=$('pre').value+items[i].name;used[n]=(used[n]||0)+1;if(used[n]>1)n+='_'+used[n];const b=f==='pdf'?pdf([c],q):await enc(c,f,q);results.push({name:n+'.'+f,blob:b,url:URL.createObjectURL(b),th})}
+ if(mg){const b=pdf(cs,q);results.push({name:$('pre').value+'pictures.pdf',blob:b,url:URL.createObjectURL(b),th:thumb(cs[0],260)})}
+ jset('px_n',jget('px_n',0)+items.length);showRes();toast('Done! '+results.length+' file(s) ready')}catch(e){toast('Error: '+e.message)}$('go').disabled=false;$('go').textContent='✨ Resize all'};
+const kb=b=>b.size>1e6?(b.size/1e6).toFixed(2)+' MB':Math.round(b.size/1e3)+' KB';
+function showRes(){$('rbox').hidden=false;$('res').innerHTML=results.map((r,i)=>'<div class="rc"><img src="'+r.th+'" alt=""><div class="n">'+esc(r.name)+'<br><span class="mu">'+kb(r.blob)+'</span></div><div class="row"><button class="btn sm" data-dl="'+i+'">Save</button><button class="btn wa sm" data-wa="'+i+'">WhatsApp</button><button class="btn g sm" data-sh="'+i+'">Share</button></div></div>').join('');
+ $('res').querySelectorAll('[data-dl]').forEach(b=>b.onclick=()=>dl(results[b.dataset.dl]));$('res').querySelectorAll('[data-wa]').forEach(b=>b.onclick=()=>wa([results[b.dataset.wa]]));$('res').querySelectorAll('[data-sh]').forEach(b=>b.onclick=()=>share([results[b.dataset.sh]]));$('rbox').scrollIntoView({behavior:'smooth'})}
+function dl(r){const a=document.createElement('a');a.href=r.url;a.download=r.name;document.body.appendChild(a);a.click();a.remove()}
+$('zip').onclick=async()=>{if(!results.length)return;if(results.length===1)return dl(results[0]);const z=new JSZip();results.forEach(r=>z.file(r.name,r.blob));const b=await z.generateAsync({type:'blob'});dl({url:URL.createObjectURL(b),name:$('pre').value+'pictures.zip'})};
+async function share(list){const files=list.map(r=>new File([r.blob],r.name,{type:r.blob.type}));try{if(navigator.canShare&&navigator.canShare({files})){await navigator.share({files,title:'Pictures',text:'Made with PixelPro Studio – Developer: Ahmed Fraz'});return true}}catch(e){if(e.name==='AbortError')return true}return false}
+async function wa(list){if(await share(list))return;list.forEach(dl);window.open('https://wa.me/?text='+encodeURIComponent('Sending you my picture(s). Made with PixelPro Studio – Developer: Ahmed Fraz'),'_blank');toast('Picture saved. In WhatsApp, tap 📎 and attach it.')}
+$('waAll').onclick=()=>results.length&&wa(results);
+$('shAll').onclick=async()=>{if(results.length&&!await share(results))toast('Sharing files is not supported in this browser. Use Save, then attach the file.')};
+$('mail').onclick=()=>{location.href='mailto:?subject='+encodeURIComponent('Pictures')+'&body='+encodeURIComponent('Please find my pictures attached (save them first, then attach).\n\nMade with PixelPro Studio – Developer: Ahmed Fraz')};
+prev();
+</script></body></html>
