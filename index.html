@@ -48,8 +48,8 @@ table{width:100%;border-collapse:collapse;font-size:14px}td{padding:6px 4px;bord
 
 <div id="login" class="center"><div class="card login">
  <div class="logo">🖼️</div><h1>PixelPro Studio</h1><p class="mu">Resize · Clean · Change background · Share</p>
- <label style="text-align:left">Username</label><input id="lu" type="text" autocomplete="username" autocapitalize="none">
- <label style="text-align:left">Password</label><input id="lp" type="password" autocomplete="current-password">
+ <label style="text-align:left">Username</label><input id="lu" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false">
+ <label style="text-align:left">Password</label><div style="position:relative"><input id="lp" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" style="padding-right:46px"><span id="eye" style="position:absolute;right:12px;top:9px;cursor:pointer;font-size:18px;user-select:none">👁</span></div>
  <div class="err" id="le"></div><button class="btn" style="width:100%" id="lb">Sign in</button>
  <div class="dev" style="padding:18px 0 0">Developer: <b>Ahmed Fraz</b></div>
 </div></div>
@@ -59,7 +59,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}td{padding:6px 4px;bord
 <div class="grid"><div>
  <div class="card"><h3><i>1</i>Upload pictures or PDF</h3>
   <div class="drop" id="drop">📂 Tap or drop files here<div class="mu">PNG, JPG, WEBP, BMP, GIF, PDF · many files allowed</div></div>
-  <input id="file" type="file" accept="image/*,.pdf,application/pdf" multiple hidden></div>
+  <div class="bar"><button class="btn g sm" id="camb">📷 Take photo with camera</button></div><input id="file" type="file" accept="image/*,.pdf,application/pdf" multiple hidden><input id="camf" type="file" accept="image/*" capture="environment" hidden></div>
  <div class="card"><h3><i>2</i>Size</h3>
   <label>Preset</label><select id="ps"></select>
   <div class="row"><div><label>Width</label><input id="w" type="number" min="1" step="any" class="ri"></div><div><label>Height</label><input id="h" type="number" min="1" step="any" class="ri"></div><div><label>Unit</label><select id="u" class="ri"><option>mm</option><option>cm</option><option>in</option><option>px</option></select></div></div>
@@ -67,7 +67,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}td{padding:6px 4px;bord
   <div class="mu" style="margin-top:8px">Photo rules differ by country/office – always check the official requirements.</div></div>
  <div class="card"><h3><i>3</i>Background</h3>
   <div class="row"><div><label>Mode</label><select id="bgm" class="ri"><option value="keep">Keep as is</option><option value="replace">Replace background</option><option value="transp">Make transparent (PNG/WEBP)</option></select></div><div style="flex:0 0 60px"><label>Colour</label><input id="bgc" type="color" value="#ffffff" class="ri"></div></div>
-  <label>Sensitivity: <span id="tv">45</span></label><input id="tol" type="range" min="10" max="150" value="45" class="ri">
+  <label>Quick background colours</label><div class="bar" id="sw" style="margin:0;gap:8px"><button type="button" data-c="#ffffff" title="#ffffff" style="width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,.5);cursor:pointer;background:#ffffff"></button><button type="button" data-c="#5aa9e6" title="#5aa9e6" style="width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,.5);cursor:pointer;background:#5aa9e6"></button><button type="button" data-c="#1e4fb8" title="#1e4fb8" style="width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,.5);cursor:pointer;background:#1e4fb8"></button><button type="button" data-c="#d62828" title="#d62828" style="width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,.5);cursor:pointer;background:#d62828"></button><button type="button" data-c="#dcdcdc" title="#dcdcdc" style="width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,.5);cursor:pointer;background:#dcdcdc"></button><button type="button" data-c="#2e9e5b" title="#2e9e5b" style="width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,.5);cursor:pointer;background:#2e9e5b"></button><button type="button" data-c="#000000" title="#000000" style="width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,.5);cursor:pointer;background:#000000"></button></div><label>Sensitivity: <span id="tv">45</span></label><input id="tol" type="range" min="10" max="150" value="45" class="ri">
   <label class="chk"><input id="pick" type="checkbox"> Pick old background colour by tapping the photo</label>
   <div class="mu" style="margin-top:6px">Works best on plain backgrounds (wall, studio sheet).</div></div>
  <div class="card"><h3><i>4</i>Clean &amp; enhance</h3>
@@ -79,32 +79,35 @@ table{width:100%;border-collapse:collapse;font-size:14px}td{padding:6px 4px;bord
  <div class="card"><h3><i>5</i>Output</h3>
   <div class="row"><div><label>Format</label><select id="fmt"><option value="jpg">JPG</option><option value="png">PNG</option><option value="webp">WEBP</option><option value="bmp">BMP</option><option value="tiff">TIFF</option><option value="pdf">PDF</option></select></div><div><label>File name prefix</label><input id="pre" type="text" value="PixelPro_"></div></div>
   <label>Quality: <span id="qv">92</span>%</label><input id="q" type="range" min="40" max="100" value="92">
-  <label class="chk"><input id="merge" type="checkbox"> PDF: put all pictures in one PDF</label></div>
+  <label>Max file size (KB) – optional</label><input id="kb" type="number" min="5" placeholder="e.g. 100  (works for JPG, WEBP, PDF)"><div class="bar" style="margin:6px 0 0;gap:6px"><button type="button" class="btn g sm" data-k="20">20 KB</button><button type="button" class="btn g sm" data-k="50">50 KB</button><button type="button" class="btn g sm" data-k="100">100 KB</button><button type="button" class="btn g sm" data-k="200">200 KB</button><button type="button" class="btn g sm" data-k="500">500 KB</button><button type="button" class="btn g sm" data-k="0">No limit</button></div><label class="chk"><input id="merge" type="checkbox"> PDF: put all pictures in one PDF</label></div>
 </div><div>
  <div class="card"><h3><i>👁</i>Live preview</h3><div class="stage"><canvas id="cv"></canvas></div><div class="mu" id="info" style="margin-top:8px"></div><div class="strip" id="strip"></div>
-  <div class="bar"><button class="btn" id="go">✨ Resize all</button></div></div>
+  <div class="bar"><button class="btn" id="go">✨ Resize all</button><button class="btn g" id="shOne">📤 Share this picture</button><button class="btn wa" id="waOne">WhatsApp</button></div></div>
  <div class="card" id="rbox" hidden><h3><i>⬇</i>Results</h3>
   <div class="bar" style="margin:0"><button class="btn" id="zip">Download all (ZIP)</button><button class="btn wa" id="waAll">WhatsApp</button><button class="btn g" id="shAll">Share…</button><button class="btn g" id="mail">Email</button></div><div class="res" id="res"></div></div>
 </div></div>
 <div class="dev">Developer: <b>Ahmed Fraz</b> · PixelPro Studio</div>
 </div>
-<div id="am" class="modal" hidden></div><div id="toast" hidden></div>
+<div id="am" class="modal" hidden></div><div id="cm" class="modal" hidden></div><div id="toast" hidden></div>
 
 <script>
-const $=i=>document.getElementById(i),H={ahmedfraz:'139579300e29f24c79ac155b47f3d9dc0fd284275b07e1ed7b4a2518787da635',admin:'341021c37f24e9bea4b79d5e0886b7c21d121765a3507e6edcaeb409b80f8a7e'};
+const $=i=>document.getElementById(i),H={ahmedfraz:['139579300e29f24c79ac155b47f3d9dc0fd284275b07e1ed7b4a2518787da635','2b77c24031e721bcba2a2b3abfeb3215555acf0b5df4a7ecdacea599b039ee48'],admin:['341021c37f24e9bea4b79d5e0886b7c21d121765a3507e6edcaeb409b80f8a7e'],ww1:['0a044d2f540e5a114fbd2a8d3ac61735418be354fb3c3cbb58f2e5135ecff762'],ww2:['fe9e1124284b15e05964e960138cda7653ec59fc2836591bf1bbea5af4c87d4f'],wws1:['319b90291689da17a9dd7aa8d7e04e43ad66486652e39279e5d8d7553d1bd5fa'],wws2:['39d1f2bea3feb08745711aa9c36b071a413e859b8f1baaaf98538aecac84d51d'],wws3:['c7330eb702a70772ee5f917eb15598c605bd4242ff496828b286756ec5f332c0'],wws4:['0ad3c6e416d82c36b4ee353f9db7a3670a3a208f2359d4d85ed021d637840271'],wws5:['daf25aba9d193d90fac4dabb9af48cbd05f6166428c8809fadb4fd2982329c3e']};
 const jget=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}},jset=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const cv=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c},esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m])),tick=()=>new Promise(r=>setTimeout(r,0));
 let tm,tt;function toast(m){const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,3500)}
-async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function sha256js(a){function R(v,n){return(v>>>n)|(v<<(32-n))}var P=Math.pow,M=P(2,32),i,j,o='',w=[],al=a.length*8,h=[],k=[],pc=0,ic={};for(var c=2;pc<64;c++){if(!ic[c]){for(i=0;i<313;i+=c)ic[i]=c;h[pc]=(P(c,.5)*M)|0;k[pc++]=(P(c,1/3)*M)|0}}a+='\x80';while(a.length%64-56)a+='\x00';for(i=0;i<a.length;i++){j=a.charCodeAt(i);w[i>>2]|=j<<((3-i)%4)*8}w[w.length]=(al/M)|0;w[w.length]=al;for(j=0;j<w.length;){var x=w.slice(j,j+=16),old=h;h=h.slice(0,8);for(i=0;i<64;i++){var w15=x[i-15],w2=x[i-2],A=h[0],E=h[4],t1=h[7]+(R(E,6)^R(E,11)^R(E,25))+((E&h[5])^((~E)&h[6]))+k[i]+(x[i]=(i<16)?x[i]:(x[i-16]+(R(w15,7)^R(w15,18)^(w15>>>3))+x[i-7]+(R(w2,17)^R(w2,19)^(w2>>>10)))|0),t2=(R(A,2)^R(A,13)^R(A,22))+((A&h[1])^(A&h[2])^(h[1]&h[2]));h=[(t1+t2)|0].concat(h);h[4]=(h[4]+t1)|0}for(i=0;i<8;i++)h[i]=(h[i]+old[i])|0}for(i=0;i<8;i++)for(j=3;j+1;j--){var b=(h[i]>>(j*8))&255;o+=((b<16)?0:'')+b.toString(16)}return o}
+async function sha(s){if(window.crypto&&crypto.subtle){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){}}return sha256js(unescape(encodeURIComponent(s)))}
 /* ---------- login ---------- */
-async function login(){try{const u=$('lu').value.trim().toLowerCase(),h=await sha(u+':'+$('lp').value);if((H[u]&&H[u]===h)||jget('px_users',{})[u]===h){sessionStorage.setItem('px_s',JSON.stringify({u}));enter(u)}else $('le').textContent='Wrong username or password.'}catch(e){$('le').textContent='Please open this page over https (GitHub Pages) or localhost.'}}
+const nm=t=>t.trim().toLowerCase().replace(/\s+/g,'');
+async function login(){try{const u=nm($('lu').value),h=await sha(u+':'+nm($('lp').value));if((H[u]||[]).includes(h)||jget('px_users',{})[u]===h){sessionStorage.setItem('px_s',JSON.stringify({u}));enter(u)}else $('le').textContent='Wrong username or password.'}catch(e){$('le').textContent='Login error: '+e.message}}
+$('eye').onclick=()=>{const p=$('lp');p.type=p.type==='password'?'text':'password';$('eye').textContent=p.type==='password'?'👁':'🙈'};
 function enter(u){$('login').hidden=true;$('app').hidden=false;$('who').textContent='👤 '+u;$('admb').hidden=u!=='admin'}
 $('lb').onclick=login;$('lp').onkeydown=e=>e.key==='Enter'&&login();
 $('out').onclick=()=>{sessionStorage.removeItem('px_s');location.reload()};
 try{const s=JSON.parse(sessionStorage.getItem('px_s'));s&&enter(s.u)}catch(e){}
 /* ---------- admin ---------- */
 function admin(){const ex=jget('px_users',{}),m=$('am');m.hidden=false;m.innerHTML='<div class="card"><h3>🛡 Admin panel</h3><div class="mu">Pictures processed on this device: <b>'+(jget('px_n',0))+'</b></div><label>Users</label><table>'+Object.keys(H).map(u=>'<tr><td>'+u+'</td><td class="mu">built-in</td><td></td></tr>').join('')+Object.keys(ex).map(u=>'<tr><td>'+esc(u)+'</td><td class="mu">added</td><td><button class="btn g sm" data-d="'+esc(u)+'">Remove</button></td></tr>').join('')+'</table><label>Add user</label><div class="row"><input id="nu" type="text" placeholder="username"><input id="np" type="password" placeholder="password"></div><div class="bar"><button class="btn" id="au">Add user</button><button class="btn g" id="ac">Close</button></div><p class="mu">Note: this login runs inside the browser, so it is a simple access screen, not strong security.</p></div>';
- $('ac').onclick=()=>m.hidden=true;$('au').onclick=async()=>{const u=$('nu').value.trim().toLowerCase(),p=$('np').value;if(!/^\w{3,}$/.test(u)||p.length<4)return toast('Username 3+ letters/numbers, password 4+ characters');if(H[u])return toast('That name is reserved');ex[u]=await sha(u+':'+p);jset('px_users',ex);admin()};
+ $('ac').onclick=()=>m.hidden=true;$('au').onclick=async()=>{const u=$('nu').value.trim().toLowerCase(),p=$('np').value;if(!/^\w{3,}$/.test(u)||p.length<4)return toast('Username 3+ letters/numbers, password 4+ characters');if(H[u])return toast('That name is reserved');ex[u]=await sha(u+':'+nm(p));jset('px_users',ex);admin()};
  m.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{delete ex[b.dataset.d];jset('px_users',ex);admin()})}
 $('admb').onclick=admin;
 /* ---------- presets ---------- */
@@ -116,10 +119,10 @@ $('ps').value='0.0';setPs('0.0');
 function px(){const d=+$('dpi').value||300,k={px:1,mm:d/25.4,cm:d/2.54,in:d}[$('u').value];return[Math.max(1,Math.round($('w').value*k)),Math.max(1,Math.round($('h').value*k))]}
 /* ---------- files ---------- */
 let items=[],sel=-1,results=[],pre=null,manual=null;
-pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 const base=n=>n.replace(/\.[^.]+$/,'');
 function thumb(c,s){const r=s/Math.max(c.width,c.height),t=cv(Math.max(1,c.width*r|0),Math.max(1,c.height*r|0));t.getContext('2d').drawImage(c,0,0,t.width,t.height);return t.toDataURL('image/jpeg',.7)}
-async function addFiles(fs){toast('Loading…');for(const f of fs){try{if(/pdf/i.test(f.type)||/\.pdf$/i.test(f.name)){const pdf=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;for(let i=1;i<=pdf.numPages;i++){const pg=await pdf.getPage(i),vp=pg.getViewport({scale:2}),c=cv(vp.width|0,vp.height|0);await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;items.push({name:base(f.name)+(pdf.numPages>1?'_p'+i:''),c,t:thumb(c,90)})}}else{const b=await createImageBitmap(f),c=cv(b.width,b.height);c.getContext('2d').drawImage(b,0,0);items.push({name:base(f.name),c,t:thumb(c,90)})}}catch(e){toast('Could not open '+f.name+' (HEIC is not supported)')}}if(sel<0&&items.length)sel=0;strip();prev();if(items.length)toast(items.length+' picture(s) ready')}
+async function addFiles(fs){toast('Loading…');for(const f of fs){try{if(/pdf/i.test(f.type)||/\.pdf$/i.test(f.name)){if(!window.pdfjsLib){toast('PDF engine did not load. Check your internet.');continue}const pdf=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;for(let i=1;i<=pdf.numPages;i++){const pg=await pdf.getPage(i),vp=pg.getViewport({scale:2}),c=cv(vp.width|0,vp.height|0);await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;items.push({name:base(f.name)+(pdf.numPages>1?'_p'+i:''),c,t:thumb(c,90)})}}else{const b=await createImageBitmap(f),c=cv(b.width,b.height);c.getContext('2d').drawImage(b,0,0);items.push({name:base(f.name),c,t:thumb(c,90)})}}catch(e){toast('Could not open '+f.name+' (HEIC is not supported)')}}if(sel<0&&items.length)sel=0;strip();prev();if(items.length)toast(items.length+' picture(s) ready')}
 function strip(){$('strip').innerHTML=items.map((it,i)=>'<div class="th'+(i==sel?' s':'')+'" data-i="'+i+'"><img src="'+it.t+'" alt=""><b data-x="'+i+'">×</b></div>').join('');$('strip').querySelectorAll('.th').forEach(d=>d.onclick=e=>{const x=e.target.dataset.x;if(x!==undefined){items.splice(+x,1);sel=Math.min(sel,items.length-1)}else sel=+d.dataset.i;strip();prev()})}
 $('drop').onclick=()=>$('file').click();$('file').onchange=e=>{addFiles([...e.target.files]);e.target.value=''};
 ['dragover','dragenter'].forEach(n=>$('drop').addEventListener(n,e=>{e.preventDefault();$('drop').classList.add('on')}));['dragleave','drop'].forEach(n=>$('drop').addEventListener(n,e=>{e.preventDefault();$('drop').classList.remove('on')}));$('drop').addEventListener('drop',e=>addFiles([...e.dataTransfer.files]));
@@ -156,10 +159,26 @@ function tiff(c){const w=c.width,h=c.height,d=c.getContext('2d').getImageData(0,
 function pdf(cs,q){const{jsPDF}=window.jspdf,dpi=+$('dpi').value||300;let d;cs.forEach((c,i)=>{const w=c.width/dpi*25.4,h=c.height/dpi*25.4,o=w>h?'l':'p';if(!i)d=new jsPDF({unit:'mm',format:[w,h],orientation:o});else d.addPage([w,h],o);d.addImage(flat(c).toDataURL('image/jpeg',q),'JPEG',0,0,w,h)});return d.output('blob')}
 async function enc(c,f,q){if(MT[f]){const b=await new Promise(r=>(f==='jpg'?flat(c):c).toBlob(r,MT[f],q));if(b.type!==MT[f])toast('Your browser cannot make '+f.toUpperCase()+' – saved as '+b.type.split('/')[1]);return b}return f==='bmp'?bmp(flat(c)):tiff(flat(c))}
 /* ---------- run, download, share ---------- */
-$('go').onclick=async()=>{if(!items.length)return toast('Please add pictures first');const f=$('fmt').value,q=+$('q').value/100,mg=f==='pdf'&&$('merge').checked,cs=[],used={};results.forEach(r=>URL.revokeObjectURL(r.url));results=[];$('go').disabled=true;
- try{for(let i=0;i<items.length;i++){$('go').textContent='Working '+(i+1)+'/'+items.length+'…';await tick();const c=render(items[i],1),th=thumb(c,260);if(mg){cs.push(c);continue}let n=$('pre').value+items[i].name;used[n]=(used[n]||0)+1;if(used[n]>1)n+='_'+used[n];const b=f==='pdf'?pdf([c],q):await enc(c,f,q);results.push({name:n+'.'+f,blob:b,url:URL.createObjectURL(b),th})}
- if(mg){const b=pdf(cs,q);results.push({name:$('pre').value+'pictures.pdf',blob:b,url:URL.createObjectURL(b),th:thumb(cs[0],260)})}
+async function fitQ(make,max){let b=await make(.95);if(b.size<=max)return b;let lo=.03,hi=.95;for(let i=0;i<8;i++){const m=(lo+hi)/2,t=await make(m);if(t.size<=max){b=t;lo=m}else hi=m}if(b.size>max){b=await make(.03);toast('Smallest possible is '+kb(b)+'. Use a smaller picture size.')}return b}
+const LQ=['jpg','webp','pdf'];
+async function mk(c,f,q,mx){const make=async z=>f==='pdf'?pdf([c],z):await enc(c,f,z);return mx&&LQ.includes(f)?fitQ(make,mx*1000):make(q)}
+$('go').onclick=async()=>{if(!items.length)return toast('Please add pictures first');const f=$('fmt').value,q=+$('q').value/100,mx=+$('kb').value||0,mg=f==='pdf'&&$('merge').checked,cs=[],used={};if(mx&&!LQ.includes(f))toast('Size limit works with JPG, WEBP and PDF only');results.forEach(r=>URL.revokeObjectURL(r.url));results=[];$('go').disabled=true;
+ try{for(let i=0;i<items.length;i++){$('go').textContent='Working '+(i+1)+'/'+items.length+'…';await tick();const c=render(items[i],1),th=thumb(c,260);if(mg){cs.push(c);continue}let n=$('pre').value+items[i].name;used[n]=(used[n]||0)+1;if(used[n]>1)n+='_'+used[n];const b=await mk(c,f,q,mx);results.push({name:n+'.'+f,blob:b,url:URL.createObjectURL(b),th})}
+ if(mg){const b=mx?await fitQ(async z=>pdf(cs,z),mx*1000):pdf(cs,q);results.push({name:$('pre').value+'pictures.pdf',blob:b,url:URL.createObjectURL(b),th:thumb(cs[0],260)})}
  jset('px_n',jget('px_n',0)+items.length);showRes();toast('Done! '+results.length+' file(s) ready')}catch(e){toast('Error: '+e.message)}$('go').disabled=false;$('go').textContent='✨ Resize all'};
+async function one(){if(sel<0||!items[sel]){toast('Add a picture first');return null}const f=$('fmt').value,b=await mk(render(items[sel],1),f,+$('q').value/100,+$('kb').value||0);return{name:$('pre').value+items[sel].name+'.'+f,blob:b,url:URL.createObjectURL(b)}}
+$('shOne').onclick=async()=>{const r=await one();if(r&&!await share([r])){dl(r);toast('Picture saved. Sharing files is not supported here – attach it in your app.')}};
+$('waOne').onclick=async()=>{const r=await one();r&&wa([r])};
+document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>$('kb').value=+b.dataset.k||'');
+document.querySelectorAll('#sw button').forEach(b=>b.onclick=()=>{$('bgc').value=b.dataset.c;if($('bgm').value==='keep')$('bgm').value='replace';prev()});
+/* ---------- camera ---------- */
+let stream,fm='user',camN=0;const stopCam=()=>{stream&&stream.getTracks().forEach(t=>t.stop());stream=null};
+function camClose(){stopCam();$('cm').hidden=true;$('cm').innerHTML=''}
+async function camStart(){stopCam();try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:fm,width:{ideal:1920},height:{ideal:1080}},audio:false});$('vd').srcObject=stream;$('vd').style.transform=fm==='user'?'scaleX(-1)':''}catch(e){camClose();toast('Camera blocked. Allow camera permission in your browser.')}}
+$('camb').onclick=async()=>{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return $('camf').click();const m=$('cm');m.hidden=false;m.innerHTML='<div class="card"><h3>📷 Camera</h3><video id="vd" autoplay playsinline muted style="width:100%;border-radius:12px;background:#000"></video><div class="bar"><button class="btn" id="snap">Capture</button><button class="btn g" id="flip">Switch camera</button><button class="btn g" id="cdone">Done</button></div><div class="mu" id="cn" style="margin-top:8px">Tap Capture to take a picture. You can take several.</div></div>';
+ $('snap').onclick=()=>{const v=$('vd');if(!v.videoWidth)return;const c=cv(v.videoWidth,v.videoHeight);c.getContext('2d').drawImage(v,0,0);items.push({name:'camera_'+(++camN),c,t:thumb(c,90)});sel=items.length-1;strip();prev();$('cn').textContent=camN+' picture(s) captured'};
+ $('flip').onclick=()=>{fm=fm==='user'?'environment':'user';camStart()};$('cdone').onclick=camClose;camStart()};
+$('camf').onchange=e=>{addFiles([...e.target.files]);e.target.value=''};
 const kb=b=>b.size>1e6?(b.size/1e6).toFixed(2)+' MB':Math.round(b.size/1e3)+' KB';
 function showRes(){$('rbox').hidden=false;$('res').innerHTML=results.map((r,i)=>'<div class="rc"><img src="'+r.th+'" alt=""><div class="n">'+esc(r.name)+'<br><span class="mu">'+kb(r.blob)+'</span></div><div class="row"><button class="btn sm" data-dl="'+i+'">Save</button><button class="btn wa sm" data-wa="'+i+'">WhatsApp</button><button class="btn g sm" data-sh="'+i+'">Share</button></div></div>').join('');
  $('res').querySelectorAll('[data-dl]').forEach(b=>b.onclick=()=>dl(results[b.dataset.dl]));$('res').querySelectorAll('[data-wa]').forEach(b=>b.onclick=()=>wa([results[b.dataset.wa]]));$('res').querySelectorAll('[data-sh]').forEach(b=>b.onclick=()=>share([results[b.dataset.sh]]));$('rbox').scrollIntoView({behavior:'smooth'})}
