@@ -139,7 +139,8 @@ input[type=file]{position:absolute;opacity:0;width:1px;height:1px;pointer-events
  <div id="k_p1">
   <div class="card intro"><h3><i>🪪</i>ID card copy</h3><p class="mu">Add the front and the back of the card. You get an A4 sheet with nine copies of each side, ready to print.</p></div>
   <div class="two" id="k_sides"></div>
-  <div class="card"><label class="chk" style="margin-top:0"><input type="checkbox" id="k_clean" checked> Make pictures clear and sharp</label>
+  <div class="card"><label style="margin-top:0">Copy style</label><select id="k_idmode"><option value="copy">Black and white - clean photocopy</option><option value="color" selected>Colour - clear and sharp</option><option value="none">Original - no cleaning</option></select>
+   <div id="k_darkrow"><label>Darkness of text and lines: <span id="k_dv">50</span>%</label><input type="range" id="k_dark" min="0" max="100" value="50"></div>
    <div class="bar"><button id="k_makeId" class="btn">Make PDF</button></div>
    <p class="mu" style="margin:10px 0 0">Print at Actual size (100%). For two sides, choose Flip on short edge.</p></div>
  </div>
@@ -270,6 +271,7 @@ function scaled(src,max){const k=Math.min(1,max/Math.max(src.width,src.height)),
 function load(file){return new Promise((ok,no)=>{const i=new Image(),u=URL.createObjectURL(file);i.onload=()=>{URL.revokeObjectURL(u);ok(i)};i.onerror=no;i.src=u})}
 
 /* shadow removal: divide by the estimated paper brightness, then stretch and sharpen */
+let copyHi=190;
 function enhance(src,mode,strength){
   const c=canvas(src.width,src.height),g=ctx(c);g.drawImage(src,0,0);
   if(mode==='none')return c;
@@ -288,6 +290,7 @@ function enhance(src,mode,strength){
     const gain=1+strength*(245/Math.max(b[i],60)-1);
     for(let k=0;k<3;k++)d[i+k]=(d[i+k]*gain-25*strength)*(1+.18*strength);
     if(mode==='bw'){const v=(.3*d[i]+.59*d[i+1]+.11*d[i+2]-128)*1.5+128;d[i]=d[i+1]=d[i+2]=v}
+    if(mode==='copy'){let v=(.3*d[i]+.59*d[i+1]+.11*d[i+2]-60)*255/(copyHi-60);v=v<0?0:v>255?255:v;d[i]=d[i+1]=d[i+2]=255*Math.pow(v/255,1.2)}
   }
   const o=new Uint8ClampedArray(d);
   for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){
@@ -370,7 +373,7 @@ $('makeId').onclick=()=>{
   const pdf=new jspdf.jsPDF({orientation:'landscape',unit:'mm',format:'a4'}),cw=85.6,ch=54,gap=4,left=(297-3*cw-2*gap)/2,top=(210-3*ch-2*gap)/2;
   sides.forEach((s,p)=>{
     if(p)pdf.addPage('a4','landscape');
-    const data=enhance(s.c,$('clean').checked?'color':'none',.7).toDataURL('image/jpeg',.95);
+    const m=$('idmode').value;copyHi=240-$('dark').value*1.2;const data=enhance(s.c,m,m==='copy'?1:.7).toDataURL('image/jpeg',.95);
     for(let i=0;i<9;i++){const x=left+i%3*(cw+gap),y=top+Math.floor(i/3)*(ch+gap);pdf.addImage(data,'JPEG',x,y,cw,ch,'side'+p);pdf.setDrawColor(150);pdf.setLineWidth(.2);pdf.rect(x,y,cw,ch)}
     pdf.setFontSize(8);pdf.text('Developer: Ahmed Fraz',148.5,205,{align:'center'});
   });
@@ -438,6 +441,7 @@ $('makeJpg').onclick=()=>{
   ready(output().map(({url},i)=>{const b=atob(url.split(',')[1]);return new File([Uint8Array.from(b,ch=>ch.charCodeAt(0))],`Scan-${Date.now()}-${i+1}.jpg`,{type:'image/jpeg'})}));
 };
 
+$('idmode').onchange=()=>{$('darkrow').hidden=$('idmode').value!=='copy'};$('dark').oninput=()=>$('dv').textContent=$('dark').value;$('darkrow').hidden=$('idmode').value!=='copy';
 window.kTab=n=>{$('p1').hidden=n!==1;$('p2').hidden=n!==2;$('out').hidden=true;$('msg').textContent=''};
 
 })();
